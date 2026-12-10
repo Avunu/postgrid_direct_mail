@@ -10,7 +10,7 @@ This page is for people changing the app. [How it works](architecture.md) explai
 
 ## Set up
 
-`nix develop --no-pure-eval` (or `direnv allow`) gives you Python, Node, yarn, the git hooks and a dev bench in `.frappe-nix/bench` with the app installed.
+`nix develop --no-pure-eval` (or `direnv allow`) gives you Python, Node, pnpm, the git hooks and a dev bench in `.frappe-nix/bench` with the app installed. Outside the dev shell, `corepack enable` installs the pnpm version named in `package.json`.
 
 ```bash
 nix develop --no-pure-eval
@@ -20,14 +20,14 @@ frappe-test
 
 ## Commands
 
-| Command                              | What it does                                                                                               |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| `yarn check`                         | Checks the formatting, lints and type-checks the desk scripts                                              |
-| `yarn lint` / `yarn format`          | Runs oxlint and oxfmt                                                                                      |
-| `yarn typecheck`                     | Type-checks the desk scripts (`public/js`, JSDoc-typed) and the screenshot spec                            |
-| `yarn lint:py` / `yarn typecheck:py` | Runs ruff and ty on the Python code                                                                        |
-| `frappe-test --reuse-site`           | Runs the Python tests on the dev site, with coverage                                                       |
-| `frappe-shots`                       | Rebuilds the demo site (`postgrid_direct_mail/demo.py`) and retakes the screenshots in `docs/screenshots/` |
+| Command                                      | What it does                                                                                               |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `pnpm run check`                             | Checks the formatting, lints and type-checks the desk scripts                                              |
+| `pnpm run lint` / `pnpm run format`          | Runs oxlint and oxfmt                                                                                      |
+| `pnpm run typecheck`                         | Type-checks the desk scripts (`public/js`, JSDoc-typed) and the screenshot spec                            |
+| `pnpm run lint:py` / `pnpm run typecheck:py` | Runs ruff and ty on the Python code                                                                        |
+| `frappe-test --reuse-site`                   | Runs the Python tests on the dev site, with coverage                                                       |
+| `frappe-shots`                               | Rebuilds the demo site (`postgrid_direct_mail/demo.py`) and retakes the screenshots in `docs/screenshots/` |
 
 ## Tests
 
@@ -43,7 +43,7 @@ The Python tests are Frappe `IntegrationTestCase`s:
 
 The tests never reach PostGrid: they replace the client's `Letter.create` and `Webhook.create`, and Frappe's PDF rendering, with stand-ins (`postgrid_direct_mail/tests/utils.py`). The demo does the same. `frappe-test` fails below 80% coverage (`fail_under` in `pyproject.toml`).
 
-There are no JavaScript unit tests. `yarn check` is the front-end gate.
+There are no JavaScript unit tests. `pnpm run check` is the front-end gate.
 
 ## Where things live
 
