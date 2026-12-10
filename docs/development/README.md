@@ -10,7 +10,7 @@ This page is for people changing the app. [How it works](architecture.md) explai
 
 ## Set up
 
-`nix develop --no-pure-eval` (or `direnv allow`) gives you Python, Node, pnpm, the git hooks and a dev bench in `.frappe-nix/bench` with the app installed. Outside the dev shell, `corepack enable` installs the pnpm version named in `package.json`.
+`nix develop --no-pure-eval` (or `direnv allow`) gives you Python, Node, pnpm, the git hooks and a dev bench in `.frappe-nix/bench` with the app installed. Outside the dev shell, use the pnpm version named in `packageManager` in `package.json`. Node 24 bundles Corepack, so `corepack enable` sets that up. Node 25 and later do not bundle it, so run `npm i -g corepack` first, then `corepack enable`.
 
 ```bash
 nix develop --no-pure-eval
