@@ -71,3 +71,6 @@ exclude = [".venv/", "node_modules/", ".frappe-nix/", ".dev-dist/", ".devenv/", 
 # postgrid_integration.*: the old dotted paths the rename shim in hooks.py maps to their new ones;
 # they name no module on purpose. Drop it with the shim.
 whitelist = ["frappe.*", "erpnext.*", "postgrid_integration.*"]
+
+[tool.frappe-nix.metadata]
+package-manager = "" # app-owned: pnpm is pinned in devEngines.packageManager, which yarn 1 accepts beside the derived yarn.lock
