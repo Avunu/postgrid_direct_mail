@@ -509,7 +509,7 @@ class TestPostGridSettings(IntegrationTestCase):
 
 	def test_reset_webhooks_is_post_only(self):
 		# frappe rolls back a GET request's writes, so a GET would lose the stored ids
-		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[reset_webhooks], ["POST"])
+		self.assertEqual(frappe.allowed_http_methods_for_whitelisted_func[reset_webhooks], ("POST",))
 
 	def test_reset_webhooks_needs_write_permission(self):
 		set_settings(webhooks_secret=SECRET)
