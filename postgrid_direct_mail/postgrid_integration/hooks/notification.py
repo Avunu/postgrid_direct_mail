@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Any
 import frappe
 from frappe.email.doctype.notification.notification import Notification
 
+from postgrid_direct_mail.config import MAIL_TYPES
 from postgrid_direct_mail.postgrid_integration.doctype.postgrid_settings import mail_letter
 
 if TYPE_CHECKING:
@@ -41,6 +42,18 @@ class DirectMailNotification(Notification):
 		to_address_document_field: str | None
 		to_contact_document_field: str | None
 		with_cover_letter: DF.Check
+
+	def validate(self) -> None:
+		if self.channel not in MAIL_TYPES or self.recipients or self.send_to_all_assignees:
+			super().validate()
+			return
+		# frappe wants recipients on every channel but its own Webhook. A letter goes to an address on
+		# the document, so its rule is met for the check alone.
+		self.send_to_all_assignees = 1
+		try:
+			super().validate()
+		finally:
+			self.send_to_all_assignees = 0
 
 	def send_notification_by_channel(self, doc: Document, context: dict[str, Any]) -> None:
 		if self.channel == "Mailed Letter" and self.mails_on_event():
