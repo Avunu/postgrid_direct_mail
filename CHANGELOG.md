@@ -1,5 +1,13 @@
 # Changelog
 
+## [16.1.1](https://github.com/Avunu/postgrid_direct_mail/compare/v16.1.0...v16.1.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** bump https://github.com/agritheory/test_utils ([8969173](https://github.com/Avunu/postgrid_direct_mail/commit/8969173d8e41d6456881a6e0f34f13813f23e932))
+* **deps:** bump https://github.com/agritheory/test_utils from v1.31.1 to 1.31.2 in the test-utils group ([#128](https://github.com/Avunu/postgrid_direct_mail/issues/128)) ([8969173](https://github.com/Avunu/postgrid_direct_mail/commit/8969173d8e41d6456881a6e0f34f13813f23e932))
+
 ## [16.1.0](https://github.com/Avunu/postgrid_direct_mail/compare/v16.0.0...v16.1.0) (2026-11-20)
 
 
