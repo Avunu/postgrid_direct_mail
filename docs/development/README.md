@@ -3,7 +3,7 @@ title: Develop Direct Mail via PostGrid
 description: The dev shell, the commands and tests, where the code lives, and what CI, the release flow and the docs check run for this app.
 nav_title: Development
 order: 9
-updated: 2026-10-26
+updated: 2026-12-26
 ---
 
 This page is for people changing the app. [How it works](architecture.md) explains the design behind the code. The managed files, checks and release flow shared by all Avunu apps are described once in the [app standards documentation](https://docs.avunu.net/frappe-nix/docs/app-standards/).
@@ -68,7 +68,7 @@ The app was called `postgrid_integration` before. `hooks.py` keeps the old dotte
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` is managed by frappe-nix and runs the shared quality gates on every pull request, every push to `develop` and once a day. Each gate is a check named `ci / <gate>`: `lint` (the pre-commit hooks, run with prek), `typecheck`, `test` (the Python tests with coverage) and `marketplace` (the checks on `marketplace/listing.toml`, `hooks.py` and the logo). `pr-policy.yml` checks a pull request's base, title and commits. `nightly.yml` runs the integration suites each night and is never a required check.
+`.github/workflows/ci.yml` is managed by frappe-nix and runs the shared quality gates on every pull request, every push to `develop` or `version-16-hotfix` and once a day. Each gate is a check named `ci / <gate>`: `lint` (the pre-commit hooks, run with prek), `typecheck`, `test` (the Python tests with coverage) and `marketplace` (the checks on `marketplace/listing.toml`, `hooks.py` and the logo). `pr-policy.yml` checks a pull request's base, title and commits. `nightly.yml` runs the integration suites each night and is never a required check.
 
 Pull requests go to `develop`. Commit messages and pull request titles follow Conventional Commits.
 
@@ -76,7 +76,11 @@ The pre-commit hooks in `.pre-commit-config.yaml` are managed by frappe-nix. Run
 
 ## Releases
 
-`release.yml` runs release-please on `develop`. Merging its release pull request tags the version, writes `CHANGELOG.md` and moves the `version-16` branch forward, which is the branch the install instructions use. Release notes are on the [releases page](https://github.com/Avunu/postgrid_direct_mail/releases).
+`develop` follows Frappe's `develop` (17) and makes no releases. `version-16-hotfix` is the Frappe 16 line, and a merged pull request on either branch is [carried to the other](https://docs.avunu.net/frappe-nix/docs/app-standards/ports/).
+
+Send a change to `develop`, unless it only applies to Frappe 16. Fixes, features and documentation are carried over once they merge; dependency and CI changes are not. A breaking change stays on `develop`. Add the `no-port` label before merging to keep a change on one branch.
+
+`release.yml` runs release-please on `version-16-hotfix`. Merging its release pull request tags the version, writes `CHANGELOG.md` and moves the `version-16` branch forward, which is the branch the install instructions use. Release notes are on the [releases page](https://github.com/Avunu/postgrid_direct_mail/releases).
 
 ## Working on these docs
 
