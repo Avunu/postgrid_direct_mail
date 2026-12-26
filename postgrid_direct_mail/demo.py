@@ -63,74 +63,79 @@ STATEMENT_HTML = """<div style="font-size: 13px; line-height: 1.6">
 
 
 def make_statement_doctype() -> None:
-	if frappe.db.exists("DocType", DOCTYPE):
-		return
-	frappe.get_doc(
-		{
-			"doctype": "DocType",
-			"name": DOCTYPE,
-			"module": "PostGrid Integration",
-			"custom": 1,
-			"is_submittable": 1,
-			"autoname": "Prompt",
-			"title_field": "customer_name",
-			"fields": [
-				{"fieldname": "customer_name", "fieldtype": "Data", "label": "Customer", "in_list_view": 1},
-				{
-					"fieldname": "customer_address",
-					"fieldtype": "Link",
-					"label": "Customer Address",
-					"options": "Address",
-				},
-				{
-					"fieldname": "contact_person",
-					"fieldtype": "Link",
-					"label": "Contact",
-					"options": "Contact",
-				},
-				{
-					"fieldname": "company_address",
-					"fieldtype": "Link",
-					"label": "Company Address",
-					"options": "Address",
-				},
-				{"fieldname": "column_break_amounts", "fieldtype": "Column Break"},
-				{"fieldname": "statement_date", "fieldtype": "Date", "label": "Statement Date"},
-				{"fieldname": "due_date", "fieldtype": "Date", "label": "Due Date"},
-				{
-					"fieldname": "amount_due",
-					"fieldtype": "Currency",
-					"label": "Amount Due",
-					"in_list_view": 1,
-				},
-			],
-			"permissions": [
-				{
-					"role": "System Manager",
-					"read": 1,
-					"write": 1,
-					"create": 1,
-					"submit": 1,
-					"cancel": 1,
-					"print": 1,
-				}
-			],
-		}
-	).insert(ignore_permissions=True)
-	frappe.get_doc(
-		{
-			"doctype": "Print Format",
-			"name": PRINT_FORMAT,
-			"doc_type": DOCTYPE,
-			"module": "PostGrid Integration",
-			"standard": "No",
-			"custom_format": 1,
-			"print_format_type": "Jinja",
-			"html": STATEMENT_HTML,
-		}
-	).insert(ignore_permissions=True)
-	frappe.db.set_value("DocType", DOCTYPE, "default_print_format", PRINT_FORMAT)
-	frappe.clear_cache(doctype=DOCTYPE)
+	if not frappe.db.exists("DocType", DOCTYPE):
+		frappe.get_doc(
+			{
+				"doctype": "DocType",
+				"name": DOCTYPE,
+				"module": "PostGrid Integration",
+				"custom": 1,
+				"is_submittable": 1,
+				"autoname": "Prompt",
+				"title_field": "customer_name",
+				"fields": [
+					{
+						"fieldname": "customer_name",
+						"fieldtype": "Data",
+						"label": "Customer",
+						"in_list_view": 1,
+					},
+					{
+						"fieldname": "customer_address",
+						"fieldtype": "Link",
+						"label": "Customer Address",
+						"options": "Address",
+					},
+					{
+						"fieldname": "contact_person",
+						"fieldtype": "Link",
+						"label": "Contact",
+						"options": "Contact",
+					},
+					{
+						"fieldname": "company_address",
+						"fieldtype": "Link",
+						"label": "Company Address",
+						"options": "Address",
+					},
+					{"fieldname": "column_break_amounts", "fieldtype": "Column Break"},
+					{"fieldname": "statement_date", "fieldtype": "Date", "label": "Statement Date"},
+					{"fieldname": "due_date", "fieldtype": "Date", "label": "Due Date"},
+					{
+						"fieldname": "amount_due",
+						"fieldtype": "Currency",
+						"label": "Amount Due",
+						"in_list_view": 1,
+					},
+				],
+				"permissions": [
+					{
+						"role": "System Manager",
+						"read": 1,
+						"write": 1,
+						"create": 1,
+						"submit": 1,
+						"cancel": 1,
+						"print": 1,
+					}
+				],
+			}
+		).insert(ignore_permissions=True)
+	if not frappe.db.exists("Print Format", PRINT_FORMAT):
+		frappe.get_doc(
+			{
+				"doctype": "Print Format",
+				"name": PRINT_FORMAT,
+				"doc_type": DOCTYPE,
+				"module": "PostGrid Integration",
+				"standard": "No",
+				"custom_format": 1,
+				"print_format_type": "Jinja",
+				"html": STATEMENT_HTML,
+			}
+		).insert(ignore_permissions=True)
+		frappe.db.set_value("DocType", DOCTYPE, "default_print_format", PRINT_FORMAT)
+		frappe.clear_cache(doctype=DOCTYPE)
 
 
 def configure_settings() -> None:

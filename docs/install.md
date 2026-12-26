@@ -3,7 +3,7 @@ title: Install and upgrade
 description: Install Direct Mail via PostGrid on a Frappe v16 bench, see what the install adds to your site, and upgrade or uninstall it.
 nav_title: Install
 order: 1
-updated: 2026-10-26
+updated: 2026-12-26
 ---
 
 Direct Mail via PostGrid installs like any Frappe app. It has no build step of its own beyond Frappe's normal asset build, and nothing to set up before PostGrid Settings.
@@ -22,9 +22,6 @@ Run these from the bench directory. `<SITE_NAME>` is your site, for example `erp
 bench get-app https://github.com/Avunu/postgrid_direct_mail --branch version-16
 bench --site <SITE_NAME> install-app postgrid_direct_mail
 ```
-
-> [!NOTE]
-> The `version-16` branch is created by the first release. Until then, install from `develop`: `bench get-app https://github.com/Avunu/postgrid_direct_mail --branch develop`.
 
 ## What installing sets up
 

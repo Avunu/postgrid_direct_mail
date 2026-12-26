@@ -95,13 +95,11 @@ declare global {
 			/** Enabled · Check */
 			enabled?: 0 | 1;
 			/** Channel · Select */
-			channel?: "Email" | "Slack" | "System Notification" | "SMS" | "" | null;
-			/** Slack Channel · Link → Slack Webhook URL */
-			slack_webhook_url?: string | null;
+			channel?: "Email" | "Webhook" | "System Notification" | "SMS" | "" | null;
+			/** Notification Webhook URL · Link → Notification Webhook URL */
+			notification_webhook_url?: string | null;
 			/** Filters · Code */
 			filters?: string | null;
-			/** Subject · Data */
-			subject?: string | null;
 			/** Document Type · Link → DocType */
 			document_type?: string | null;
 			/** Is Standard · Check */
@@ -109,7 +107,7 @@ declare global {
 			/** Module · Link → Module Def */
 			module?: string | null;
 			/** Send Alert On · Select */
-			event?: "New" | "Save" | "Submit" | "Cancel" | "Days After" | "Days Before" | "Minutes After" | "Minutes Before" | "Value Change" | "Method" | "Custom" | "" | null;
+			event?: "New" | "Save" | "Submit" | "Cancel" | "Days After" | "Days Before" | "Minutes After" | "Minutes Before" | "Value Change" | "Method" | "" | null;
 			/** Trigger Method · Data */
 			method?: string | null;
 			/** Reference Date · Select */
@@ -132,6 +130,8 @@ declare global {
 			recipients: FrappeChildRow<"Notification Recipient">[];
 			/** Email Template · Link → Email Template */
 			email_template?: string | null;
+			/** Subject · Data */
+			subject?: string | null;
 			/** Message · Code */
 			message?: string | null;
 			/** Attach Print · Check */

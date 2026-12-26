@@ -60,8 +60,10 @@ def update_address(address_data: dict[str, Any] | None) -> None:
 
 
 # PostGrid calls this webhook without a Frappe session; the body is a JWT signed with webhooks_secret,
-# verified below before anything is read, and an unsigned or unregistered call is refused.
-@frappe.whitelist(allow_guest=True)  # nosemgrep: rules.security.guest-whitelisted-method
+# verified below before anything is read, and an unsigned or unregistered call is refused. Not rate
+# limited: a mailing's status updates arrive together, and a refused one could be lost.
+# nosemgrep: rules.security.guest-whitelisted-method
+@frappe.whitelist(allow_guest=True, methods=["POST"], rate_limit=None)
 def webhooks() -> int | None:
 	r = frappe.request
 	if not r:

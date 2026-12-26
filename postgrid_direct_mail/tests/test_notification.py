@@ -147,6 +147,14 @@ class TestDirectMailNotification(IntegrationTestCase):
 		contact.save()
 		self.mail_letter.assert_not_called()
 
+	def test_a_letter_needs_no_recipients(self):
+		notification = self.make_notification(enabled=0)
+		self.assertFalse(notification.recipients)
+		self.assertFalse(notification.reload().send_to_all_assignees)
+		# the rule still holds for frappe's own channels
+		with self.assertRaises(frappe.MandatoryError):
+			self.make_notification(enabled=0, channel="System Notification", subject="Test")
+
 	def test_pg_parameters(self):
 		notification = self.make_notification(
 			enabled=0, address_placement="Insert Blank Page", envelope_type="Standard Double Window"

@@ -12,9 +12,8 @@ For license information, please see license.txt-->
 Direct mail for Frappe: send documents as physical letters via PostGrid
 
 [![CI](https://github.com/Avunu/postgrid_direct_mail/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Avunu/postgrid_direct_mail/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/Avunu/postgrid_direct_mail)](https://github.com/Avunu/postgrid_direct_mail/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](license.txt)
-[![Frappe v16](https://img.shields.io/badge/Frappe-v16-blue)](https://github.com/frappe/frappe/tree/version-16)
+[![Frappe v17](https://img.shields.io/badge/Frappe-v17-blue)](https://github.com/frappe/frappe/tree/develop)
 [![Documentation](https://img.shields.io/badge/docs-docs.avunu.net-blue)](https://docs.avunu.net/postgrid-direct-mail/)
 
 <picture>
@@ -49,9 +48,9 @@ Full documentation: [docs.avunu.net/postgrid-direct-mail/docs/](https://docs.avu
 
 ## Compatibility
 
-| Frappe | Branch       |
-| ------ | ------------ |
-| v16    | `version-16` |
+| Frappe | Branch    |
+| ------ | --------- |
+| v17    | `develop` |
 
 <!-- frappe-nix:end compatibility -->
 
@@ -60,13 +59,11 @@ Full documentation: [docs.avunu.net/postgrid-direct-mail/docs/](https://docs.avu
 ## Installation
 
 ```bash
-bench get-app https://github.com/Avunu/postgrid_direct_mail --branch version-16
+bench get-app https://github.com/Avunu/postgrid_direct_mail --branch develop
 bench --site <site> install-app postgrid_direct_mail
 ```
 
 <!-- frappe-nix:end installation -->
-
-Until the first release creates the `version-16` branch, install from `develop` instead: `bench get-app https://github.com/Avunu/postgrid_direct_mail --branch develop`.
 
 ## Configuration
 
