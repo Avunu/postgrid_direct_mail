@@ -7,7 +7,7 @@
 		"readme": "hero",
 		"width": 2880,
 		"height": 1800,
-		"sha256": "bc9c80d1655d1be831f552aea162506835cacee3954addf78195c1b7369573fc"
+		"sha256": "306db63fe3e14d0afb6ef6cf31b73c257782737691893dfb4d8282e080d3e315"
 	},
 	{
 		"name": "mail-dialog",
@@ -17,7 +17,7 @@
 		"readme": "hero",
 		"width": 2880,
 		"height": 1800,
-		"sha256": "dca92419ecd2473b45b37ada480963bf6f73f8da20ebc44256014bb07b11de64"
+		"sha256": "7f7cea5e5a5165b5718f6307307e860e219e9947e76d77db8ed73f8f7a5678a7"
 	},
 	{
 		"name": "notification",
