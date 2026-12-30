@@ -102,7 +102,7 @@ The details are in [docs/development/architecture.md](docs/development/architect
 
 - Documentation: [docs.avunu.net/postgrid-direct-mail/](https://docs.avunu.net/postgrid-direct-mail/)
 - Bug reports and questions: [GitHub issues](https://github.com/Avunu/postgrid_direct_mail/issues)
-- E-mail: <mail@avu.nu>
+- E-mail: <mail@avunu.net>
 
 <!-- frappe-nix:end support -->
 
